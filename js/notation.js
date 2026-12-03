@@ -26,15 +26,21 @@ const NOTATION_TIERS = [
 ];
 
 function formatTieredNumber(value) {
-  if (value < 1e3) return Math.floor(value).toString();
+  if (!Number.isFinite(value)) return value === Infinity ? "Infinity" : "0";
+
+  const safeValue = Math.max(0, value);
+  if (safeValue < 1e3) return Math.floor(safeValue).toString();
+  if (safeValue >= 1e75) return safeValue.toExponential(2).replace("e+", "e");
 
   for (let i = NOTATION_TIERS.length - 1; i >= 0; i--) {
     const tier = NOTATION_TIERS[i];
-    if (value >= tier.value) {
-      const scaled = value / tier.value;
+    if (safeValue >= tier.value) {
+      const scaled = safeValue / tier.value;
       return `${scaled.toFixed(2)} ${tier.suffix}`;
     }
   }
 
-  return value.toExponential(2);
+  const exponent = Math.floor(Math.log10(safeValue) / 3) * 3;
+  const scaled = safeValue / (10 ** exponent);
+  return `${scaled.toFixed(2)}e${exponent}`;
 }
