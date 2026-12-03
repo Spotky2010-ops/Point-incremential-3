@@ -405,7 +405,7 @@ function setGameVisibility(visible) {
 
 function formatNumber(value) {
   const safeValue = Number.isFinite(value) ? value : 0;
-  return Math.max(0, Math.floor(safeValue)).toLocaleString();
+  return formatTieredNumber(Math.max(0, Math.floor(safeValue)));
 }
 
 function showTierBurstPopup(amount) {
