@@ -5,7 +5,11 @@
   const TIER_UNLOCK_RANK = 40;
   const TIER_RESET_REQUIREMENT = 1_000_000_000;
   const TIER_POWER_PER_LEVEL = 10;
-  const numberFormat = new Intl.NumberFormat();
+  const numberFormat = {
+    format(value) {
+      return formatTieredNumber(value);
+    }
+  };
   let tier = 0;
 
   function readSave() {
